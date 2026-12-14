@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "Spotify × Trancy Sync",
+  "version": "1.1.8",
+  "description": "跟随 Spotify 播客，在 Trancy 静音播放双语字幕。支持分段校准，设置仅存于本机。",
+  "permissions": ["storage"],
+  "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Spotify × Trancy Sync",
+    "default_icon": {
+      "16": "toolbar/offline-16.png",
+      "32": "toolbar/offline-32.png",
+      "48": "toolbar/offline-48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://learn.trancy.org/*"],
+      "js": ["trancy.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://open.spotify.com/*", "https://learn.trancy.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}

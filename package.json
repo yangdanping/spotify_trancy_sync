@@ -1,0 +1,19 @@
+{
+  "name": "spotify-trancy-sync",
+  "version": "1.1.8",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "dev": "node --watch-path=src --watch-path=public scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.2.2",
+    "typescript": "6.0.3"
+  }
+}

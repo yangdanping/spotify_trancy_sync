@@ -1,0 +1,384 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #16191c;
+  --dim: #657079;
+  --line: #e5e7e7;
+  --accent: #08794a;
+  --violet: #7051b9;
+  --soft: #f5f6f7;
+  --warn: #a15507;
+  --button: #20d76b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171819;
+    --fg: #f3f4f6;
+    --dim: #acb1b8;
+    --line: #333638;
+    --accent: #69dc96;
+    --violet: #bea7ff;
+    --soft: #232527;
+    --warn: #f2bd74;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 370px;
+  max-height: 600px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    13px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  padding: 0 18px 17px;
+  margin: auto;
+}
+.symbols,
+[hidden] {
+  display: none !important;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header,
+.player,
+.badge,
+button,
+.state,
+.actions,
+.line,
+form {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+header > svg {
+  color: var(--accent);
+  width: 21px;
+  height: 21px;
+}
+h1 {
+  font-size: 17px;
+  letter-spacing: -0.45px;
+  margin: 0;
+  font-weight: 650;
+}
+h1 span {
+  color: var(--dim);
+  font-weight: 400;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  min-width: 0;
+  height: 33px;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 550;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+button:hover {
+  background: var(--soft);
+}
+button:active {
+  transform: scale(0.98);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+.icon,
+.link {
+  border: 0;
+  color: var(--dim);
+}
+.icon {
+  margin-left: auto;
+  margin-right: -8px;
+}
+.players {
+  display: grid;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.player {
+  gap: 11px;
+  --tint: var(--accent);
+}
+.purple {
+  --tint: var(--violet);
+}
+.badge {
+  width: 39px;
+  height: 39px;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--tint);
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+.badge svg {
+  width: 21px;
+  height: 21px;
+}
+.player strong {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+}
+.time {
+  margin-left: auto;
+  text-align: right;
+}
+.time b {
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  font-weight: 580;
+}
+.time small {
+  font-size: 11px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px 0 12px;
+}
+.stats b {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.45px;
+  margin-top: 3px;
+  font-weight: 610;
+  color: var(--violet);
+}
+.stats #error {
+  color: var(--accent);
+}
+.stats #error[data-warn='true'],
+#tip {
+  color: var(--warn);
+}
+.state {
+  gap: 9px;
+  margin: 3px 0 14px;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+.state[data-active='true'] {
+  color: var(--accent);
+}
+i {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 12%, transparent);
+  margin: 0 3px;
+}
+#enabled {
+  border: none;
+  background: #8c9296;
+  width: 36px;
+  height: 21px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  position: relative;
+  margin-left: auto;
+}
+#enabled:after {
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 100%;
+  position: absolute;
+  left: 3px;
+  transition: left 0.13s;
+}
+#enabled[aria-checked='true'] {
+  background: #1bca62;
+}
+#enabled[aria-checked='true']:after {
+  left: 18px;
+}
+.actions,
+form {
+  gap: 9px;
+}
+.actions button {
+  flex: 1;
+  height: 40px;
+  font-size: 14px;
+}
+.primary,
+.primary:hover {
+  background: var(--button);
+  color: #062615;
+  border: 0;
+}
+.primary:hover {
+  filter: brightness(1.08);
+}
+#details,
+#panel {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+}
+#details {
+  background: var(--soft);
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+p,
+#note,
+footer {
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.55;
+  margin: 6px 0;
+}
+#note,
+footer {
+  margin: 0 0 12px;
+  color: var(--warn);
+}
+#episode,
+#debug {
+  white-space: pre-line;
+}
+.line {
+  justify-content: space-between;
+  gap: 6px;
+}
+input,
+select {
+  padding: 0 8px;
+  background: var(--soft);
+}
+input {
+  flex: 1;
+  text-align: center;
+  width: 0;
+  font-variant-numeric: tabular-nums;
+}
+#tune {
+  margin: 9px 0 15px;
+}
+select {
+  height: 28px;
+  font-size: 12px;
+}
+.link {
+  height: 28px;
+  font-size: 12px;
+  padding: 0 3px;
+}
+#add {
+  margin: 9px 0 5px;
+}
+#list {
+  max-height: 105px;
+  overflow: auto;
+}
+#list .line {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+footer {
+  margin: 12px 0 0;
+}
+@media (min-width: 500px) {
+  body {
+    margin: 5vh auto;
+    width: 388px;
+    max-height: none;
+  }
+  main {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+}
+
+#mark {
+  margin: 9px auto -6px;
+  height: 26px;
+  color: var(--violet);
+}
+#cuts {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+#begin {
+  flex: 1;
+}
+#cuts p {
+  margin: 9px 0;
+}
+#cuts label,
+#preview {
+  font-size: 12px;
+  color: var(--dim);
+}
+#cuts input {
+  width: 72px;
+  height: 30px;
+  padding: 0 3px;
+}
+#cutError {
+  color: var(--warn);
+}
+#ranges {
+  max-height: 120px;
+  overflow: auto;
+}
+#ranges .line {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+#ranges span {
+  white-space: pre-line;
+}

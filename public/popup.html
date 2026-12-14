@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spotify × Trancy Sync</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" type="module"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="sync" viewBox="0 0 24 24">
+        <path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6" />
+      </symbol>
+      <symbol id="gear" viewBox="0 0 24 24">
+        <path
+          d="m10 3 1-1h2l1 1 .7 1.7 2 .9 2-.5 2 2-.4 2 .8 1.9 1.4 1v2l-2 1-.8 2 .4 2-2 2-2-.5-2 .8-1 1h-3l-.8-1.5-2-.8-2 .4-2-2 .5-2-.7-2L1.5 13v-2L3 10l.9-2-.4-2 2-2 2 .5 2-.7Z"
+        />
+        <circle cx="12" cy="12" r="3.4" />
+      </symbol>
+      <symbol id="cam" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="14" height="14" rx="3" />
+        <path d="m16 10 5-3v10l-5-3" />
+      </symbol>
+      <symbol id="sub" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="M6 12h3m4 0h5M6 16h6m4 0h2" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+      </symbol>
+    </svg>
+    <main>
+      <header>
+        <svg><use href="#sync" /></svg>
+        <h1>Spotify <span>×</span> Trancy</h1>
+        <button
+          class="icon"
+          id="settings"
+          aria-label="连接详情"
+          title="连接详情"
+          aria-expanded="false"
+        >
+          <svg><use href="#gear" /></svg>
+        </button>
+      </header>
+      <section class="players">
+        <div class="player">
+          <div class="badge">
+            <svg><use href="#cam" /></svg>
+          </div>
+          <div><strong>Spotify</strong><small id="ss">主播放器 · 等待连接</small></div>
+          <div class="time"><b id="st">--:--</b><small id="sd"></small></div>
+        </div>
+        <div class="player purple">
+          <div class="badge">
+            <svg><use href="#sub" /></svg>
+          </div>
+          <div><strong>Trancy</strong><small id="ts">从播放器 · 等待连接</small></div>
+          <div class="time"><b id="tt">--:--</b><small id="td"></small></div>
+        </div>
+      </section>
+      <section id="details" hidden>
+        <strong id="episode"></strong>
+        <p id="debug"></p>
+        <p>仅在本机同步。误差衡量播放器时间，台词是否吻合请按同一句对白校准。</p>
+      </section>
+      <section class="stats">
+        <div><small>时间轴补偿</small><b id="delta">0.0 s</b></div>
+        <div><small>同步误差</small><b id="error">未配对</b></div>
+      </section>
+      <div class="state">
+        <i></i><span id="status" role="status">正在连接播放器</span
+        ><button
+          type="button"
+          role="switch"
+          id="enabled"
+          aria-label="自动同步"
+          aria-checked="false"
+        ></button>
+      </div>
+      <div id="note" hidden></div>
+      <div class="actions">
+        <button id="calibrate" aria-expanded="false">
+          <svg><use href="#cross" /></svg>重新校准</button
+        ><button class="primary" id="now" disabled>
+          <svg><use href="#sync" /></svg><span id="nowLabel">立即同步</span>
+        </button>
+      </div>
+      <button id="mark" class="link" aria-expanded="false">标记插播区间</button>
+      <section id="cuts" hidden>
+        <div class="line">
+          <strong>哪一端多了这段？</strong>
+          <select id="side" aria-label="多出片段的播放器">
+            <option value="trancy">Trancy</option>
+            <option value="spotify">Spotify</option>
+          </select>
+        </div>
+        <p id="cutHelp"></p>
+        <div class="line" id="beginRow">
+          <button id="begin" class="primary">记录起点并暂停同步</button>
+        </div>
+        <div id="editing" hidden>
+          <div class="line">
+            <label for="from">起点</label><input id="from" placeholder="分:秒" />
+            <label for="to">终点</label><input id="to" placeholder="当前进度" />
+          </div>
+          <p id="preview"></p>
+          <div class="line">
+            <button id="cancel" class="link">取消</button>
+            <button id="stamp">读取终点</button>
+            <button id="save" class="primary">保存并同步</button>
+          </div>
+        </div>
+        <p id="cutError" role="alert" hidden></p>
+        <div id="ranges"></div>
+      </section>
+      <section id="panel" hidden>
+        <div class="line"><strong>本集微调（秒）</strong><small>正值让字幕提前出现</small></div>
+        <form id="tune">
+          <button type="button" id="minus">−0.5</button
+          ><input
+            aria-label="偏移秒数"
+            id="offset"
+            type="number"
+            step="any"
+            min="-3600"
+            max="3600"
+            required
+          /><button type="button" id="plus">+0.5</button><button>应用</button>
+        </form>
+        <div class="line">
+          <strong>时间点校准</strong
+          ><select aria-label="校准模式" id="mode">
+            <option value="step">分段偏移</option>
+            <option value="linear">线性插值</option>
+          </select>
+        </div>
+        <p>暂停同步，分别定位到同一句开头，读取位置后添加。分段偏移仅影响此点及之后的内容。</p>
+        <form id="add">
+          <input id="source" aria-label="Spotify 时间" placeholder="Spotify" /><input
+            id="sink"
+            aria-label="Trancy 时间"
+            placeholder="Trancy"
+          /><button>添加</button>
+        </form>
+        <div class="line">
+          <button class="link" id="read">读取两端位置</button
+          ><button class="link" id="reset">清空校准和区间</button>
+        </div>
+        <div id="list"></div>
+        <button id="match">本地音频匹配 · 实验</button>
+        <p>点击后仅比较 16 秒音量变化，搜索附近 ±6 秒。遇到受保护或不可读取的音轨会停止。</p>
+        <p id="tip" role="status"></p>
+      </section>
+      <footer hidden id="notice"></footer>
+    </main>
+  </body>
+</html>
